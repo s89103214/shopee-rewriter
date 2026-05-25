@@ -9,7 +9,7 @@ import random
 from openai import OpenAI
 from config import (
     GIFT_MALE, GIFT_FEMALE, GIFT_NEUTRAL, CAT_GIFT,
-    MALE_SIGNALS, FEMALE_SIGNALS, SHOPEE_RULE, MOMO_RULE,
+    MALE_SIGNALS, FEMALE_SIGNALS, SHOPEE_RULE, MOMO_RULE, YAHOO_RULE,
     CAT_SIGNALS, CAT_KW_HINTS, ALL_GIFT_WORDS
 )
 
@@ -209,6 +209,10 @@ def build_rewrite_prompt(original_title: str, store_label: str,
         plat_rule = MOMO_RULE
         plat_label = 'MOMO（模糊匹配）'
         char_limit = 50 - code_len
+    elif platform == 'yahoo':
+        plat_rule = YAHOO_RULE
+        plat_label = 'Yahoo（精確匹配）'
+        char_limit = 60 - code_len
     else:
         plat_rule = SHOPEE_RULE
         plat_label = '蝦皮（精確匹配）'
@@ -267,6 +271,8 @@ def rewrite_title(original_title: str, store_label: str, history: list = None,
     # 強制裁剪（送禮詞受保護）
     if platform == 'momo':
         kw_limit = 50
+    elif platform == 'yahoo':
+        kw_limit = 60 - (len(code) + 1 if code else 0)
     else:
         kw_limit = 60 - (len(code) + 1 if code else 0)
     res = trim_to_limit(res, kw_limit)
