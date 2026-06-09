@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 環境設定
+.env
+.venv/
+venv/
+
+# Streamlit secrets
+.streamlit/secrets.toml
